@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+            <div class="mode-switcher">
+    <button id="juniorBtn">Junior</button>
+    <button id="seniorBtn">Senior</button>
+</div>
     <div class="card">
         <header>
             <h1>Hello, I am Ivan B.</h1>
@@ -40,5 +44,56 @@
             <p>📷 IG: ivan.le.french</p>
         </footer>
     </div>
+    <script>
+// Ждём, когда весь HTML загрузится
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Хватаем кнопки и элементы, которые будем менять
+    const juniorBtn = document.getElementById('juniorBtn');
+    const seniorBtn = document.getElementById('seniorBtn');
+    const aboutText = document.getElementById('aboutText');
+    const skillsList = document.getElementById('skillsList');
+    
+    // Данные для Junior
+    const juniorData = {
+        about: "I am 15 years old, beginner developer from Czech. I love coding and learning new technologies.",
+        skills: ["HTML", "CSS", "JavaScript (basic)", "C++ (learning)"]
+    };
+    
+    // Данные для Senior
+    const seniorData = {
+        about: "Senior developer with 5+ years of experience. Team lead. Building scalable web applications.",
+        skills: ["React", "Node.js", "AWS", "TypeScript", "Docker", "PostgreSQL"]
+    };
+    
+    // Функция обновления контента
+    function updateContent(data, activeBtn) {
+        aboutText.textContent = data.about;
+        
+        // Очищаем список навыков и заполняем заново
+        skillsList.innerHTML = '';
+        data.skills.forEach(skill => {
+            const li = document.createElement('li');
+            li.textContent = skill;
+            li.classList.add('skills-item'); // для стилей
+            skillsList.appendChild(li);
+        });
+        
+        // Делаем активную кнопку ярче
+        juniorBtn.style.opacity = '0.5';
+        seniorBtn.style.opacity = '0.5';
+        activeBtn.style.opacity = '1';
+    }
+    
+    // Вешаем обработчики клика
+    juniorBtn.addEventListener('click', function() {
+        updateContent(juniorData, juniorBtn);
+    });
+    
+    seniorBtn.addEventListener('click', function() {
+        updateContent(seniorData, seniorBtn);
+    });
+});
+</script>
 </body>
 </html> 
